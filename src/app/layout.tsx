@@ -3,51 +3,33 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { SITE } from '@/lib/site';
 
-const siteConfig = {
-  name: 'CONCERN',
-  title: 'CONCERN | Where You Discover Change',
-  url: 'https://www.concernrehab.com',
-  description: 'A Non-Governmental Organisation (NGO) working in the field of addiction treatment and rehabilitation. We offer detoxification, psychotherapy, counseling, and community awareness programs.',
-  logo: '/images/concern-logo.png',
-  keywords: "rehabilitation center, addiction treatment, NGO, de-addiction, substance abuse, Chennai",
-};
+const title = `${SITE.name} | ${SITE.tagline}`;
 
+// Images come from app/opengraph-image.tsx. Titles and descriptions for social
+// cards are filled in by Next.js from each page's own metadata.
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: siteConfig.title,
-    template: `%s | ${siteConfig.name}`,
+    default: title,
+    template: `%s | ${SITE.name}`,
   },
-  description: siteConfig.description,
-  keywords: siteConfig.keywords,
-  creator: siteConfig.name,
-  publisher: siteConfig.name,
+  description: SITE.description,
+  keywords: 'rehabilitation center, addiction treatment, NGO, de-addiction, substance abuse, Chennai',
+  creator: SITE.name,
+  publisher: SITE.name,
   openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.logo,
-        width: 400,
-        height: 100,
-        alt: `${siteConfig.name} Logo`,
-      },
-    ],
+    siteName: SITE.name,
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.logo],
   },
   icons: {
     icon: '/favicon.ico',
-  }
+  },
 };
 
 /**
@@ -65,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth!" suppressHydrationWarning>
       <body className="font-body antialiased" suppressHydrationWarning>
         {children}
         <Analytics />

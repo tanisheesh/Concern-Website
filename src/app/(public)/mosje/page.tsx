@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/mosje' },
   title: 'MoSJE - NAPDDR Scheme',
   description: 'Information about the District De-Addiction Centre (DDAC) sanctioned by the Ministry of Social Justice and Empowerment (MoSJE) under the NAPDDR scheme.',
 };
