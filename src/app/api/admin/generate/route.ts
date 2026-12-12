@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { auth } from '@/lib/auth';
-import { generateContent, type GenerateContentInput } from '@/lib/ai';
+import { generateContent } from '@/lib/ai';
 import { rateLimit } from '@/lib/rate-limit';
 
 // Patterns that indicate the input is code / credentials / non-event content
@@ -36,6 +37,14 @@ function sanitiseText(raw: string): string {
   return raw.replace(/_/g, ' ').replace(/\s{2,}/g, ' ').trim();
 }
 
+const inputSchema = z.object({
+  title:       z.string().max(200),
+  description: z.string().max(4000),
+  eventDate:   z.string().max(100).optional(),
+  location:    z.string().max(200).optional(),
+  contentType: z.enum(['pre_event', 'post_event']),
+});
+
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user) {
@@ -50,15 +59,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let input: GenerateContentInput;
-  try {
-    input = await req.json() as GenerateContentInput;
-  } catch {
+  const parsed = inputSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
   }
+  const input = parsed.data;
 
-  const title       = sanitiseText(input.title       ?? '');
-  const description = sanitiseText(input.description ?? '');
+  const title       = sanitiseText(input.title);
+  const description = sanitiseText(input.description);
   const location    = input.location ? sanitiseText(input.location) : input.location;
 
   if (!title || !description) {
@@ -85,8 +93,7 @@ export async function POST(req: NextRequest) {
     const content = await generateContent({ ...input, title, description, location });
     return NextResponse.json(content);
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'AI generation failed.';
-    console.error('[generate]', message);
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error('[generate]', err);
+    return NextResponse.json({ error: 'AI generation failed. Please try again.' }, { status: 500 });
   }
 }

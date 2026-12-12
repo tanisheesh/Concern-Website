@@ -8,7 +8,7 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown';
-  if (!rateLimit(ip, 20, 60_000)) {
+  if (!rateLimit(`chat:${ip}`, 20, 60_000)) {
     return Response.json({ error: 'Too many requests' }, { status: 429 });
   }
 
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: 'Invalid request' }, { status: 400 });
   }
 
-  const { message, history } = body as { message?: unknown; history?: unknown };
+  const { message, history } = (body ?? {}) as { message?: unknown; history?: unknown };
 
   if (typeof message !== 'string' || message.trim().length === 0 || message.length > 500) {
     return Response.json({ error: 'Invalid request' }, { status: 400 });
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
       (m.role === 'user' || m.role === 'assistant') &&
       typeof m.content === 'string'
     )
-    .map(m => ({ role: m.role, content: m.content }))
+    .map(m => ({ role: m.role, content: m.content.slice(0, 4000) }))
     .slice(-10);
 
   const pdfContext = getPDFContext();
@@ -81,11 +81,16 @@ ${pdfSection}`;
     const encoder = new TextEncoder();
     const readable = new ReadableStream({
       async start(controller) {
-        for await (const chunk of stream) {
-          const text = chunk.choices[0]?.delta?.content ?? '';
-          if (text) controller.enqueue(encoder.encode(text));
+        try {
+          for await (const chunk of stream) {
+            const text = chunk.choices[0]?.delta?.content ?? '';
+            if (text) controller.enqueue(encoder.encode(text));
+          }
+          controller.close();
+        } catch (err) {
+          console.error('[Chat API] Stream error:', err);
+          controller.error(err);
         }
-        controller.close();
       },
       cancel() {
         stream.controller.abort();

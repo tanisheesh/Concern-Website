@@ -1,11 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminAuth } from '@/lib/firebase-admin';
+import { isAllowedAdmin } from '@/lib/admin-emails';
 import { rateLimit } from '@/lib/rate-limit';
-
-const ALLOWED_EMAILS = new Set([
-  'concernrehab@gmail.com',
-  'concernrehabb@gmail.com',
-]);
 
 const SESSION_SECONDS = 8 * 60 * 60; // 8 hours
 
@@ -27,7 +23,7 @@ export async function POST(req: NextRequest) {
 
     const decoded = await adminAuth.verifyIdToken(body.idToken);
 
-    if (!ALLOWED_EMAILS.has(decoded.email?.toLowerCase() ?? '')) {
+    if (!isAllowedAdmin(decoded.email)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
     }
 

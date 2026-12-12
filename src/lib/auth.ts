@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { adminAuth } from '@/lib/firebase-admin';
+import { isAllowedAdmin } from '@/lib/admin-emails';
 import type { AdminSessionUser } from '@/types/admin';
 
 export async function auth(): Promise<{ user: AdminSessionUser } | null> {
@@ -9,6 +10,8 @@ export async function auth(): Promise<{ user: AdminSessionUser } | null> {
     if (!sessionCookie) return null;
 
     const decoded = await adminAuth.verifySessionCookie(sessionCookie, true);
+    // Removing an address from the allowlist also ends its existing sessions.
+    if (!isAllowedAdmin(decoded.email)) return null;
     return {
       user: {
         id:    decoded.uid,
