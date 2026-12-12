@@ -12,7 +12,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
+  ArrowLeftIcon,
   EyeIcon as Eye,
   EyeSlashIcon as EyeOff,
   CircleNotchIcon as Loader2,
@@ -170,7 +172,17 @@ export default function LoginForm() {
           </div>
         </div>
 
-        <p className="text-center text-xs text-muted-foreground/50 mt-6">
+        <div className="mt-5 flex justify-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <ArrowLeftIcon className="h-4 w-4" />
+            Back to main website
+          </Link>
+        </div>
+
+        <p className="text-center text-xs text-muted-foreground/50 mt-4">
           Authorised access only
         </p>
       </div>
