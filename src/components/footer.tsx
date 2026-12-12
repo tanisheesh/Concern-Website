@@ -28,7 +28,7 @@ export default function Footer() {
   return (
     <footer className="bg-secondary text-muted-foreground">
       <div className="container mx-auto px-4 py-6 md:px-6 md:py-8">
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
+        <div className="grid grid-cols-2 gap-6 md:gap-8 lg:grid-cols-4">
           
           {/* Logo + Social - full width on mobile */}
           <div className="col-span-2 flex flex-col items-center md:col-span-1 md:items-start">

@@ -137,8 +137,8 @@ export default function AlbumCarousel({ endpoint }: { endpoint: string }) {
           <CarouselContent>{renderSlides()}</CarouselContent>
           {count > 1 && (
             <>
-              <CarouselPrevious className="hidden md:inline-flex" />
-              <CarouselNext className="hidden md:inline-flex" />
+              <CarouselPrevious className="hidden lg:inline-flex" />
+              <CarouselNext className="hidden lg:inline-flex" />
             </>
           )}
         </Carousel>
@@ -149,7 +149,7 @@ export default function AlbumCarousel({ endpoint }: { endpoint: string }) {
         </div>
       )}
       {count > 1 && (
-        <p className="mt-1 text-center text-xs text-muted-foreground md:hidden">
+        <p className="mt-1 text-center text-xs text-muted-foreground lg:hidden">
           Swipe left or right to navigate
         </p>
       )}
