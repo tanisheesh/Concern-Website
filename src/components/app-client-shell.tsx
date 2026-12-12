@@ -36,7 +36,7 @@ export default function AppClientShell({
             <SplashScreen isVisible={isLoading} />
             <Header />
             <ClientNavbar />
-            <main className="flex-grow">
+            <main className="grow">
             <PageTransition>
                 {children}
             </PageTransition>

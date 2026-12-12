@@ -4,16 +4,16 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
-  Building2,
-  FileText,
-  ClipboardCheck,
-  Users,
-  Megaphone,
-  Award,
-  CalendarDays,
-  Video,
-  HeartHandshake
-} from 'lucide-react';
+  BuildingsIcon as Building2,
+  FileTextIcon as FileText,
+  ClipboardTextIcon as ClipboardCheck,
+  UsersIcon as Users,
+  MegaphoneIcon as Megaphone,
+  MedalIcon as Award,
+  CalendarDotsIcon as CalendarDays,
+  VideoCameraIcon as Video,
+  HandshakeIcon as HeartHandshake,
+} from '@phosphor-icons/react/ssr';
 import { motion } from 'framer-motion';
 import { PROGRAMME_ALBUMS, SPECIAL_ALBUMS, YEAR_ALBUMS, type Album } from '@/lib/albums';
 

@@ -33,11 +33,9 @@ function normalisePrivateKey(raw) {
 
 const PRIVATE_KEY = normalisePrivateKey(process.env.GOOGLE_PRIVATE_KEY);
 
-const auth = new google.auth.GoogleAuth({
-  credentials: {
-    client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    private_key: PRIVATE_KEY,
-  },
+const auth = new google.auth.JWT({
+  email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+  key: PRIVATE_KEY,
   scopes: ['https://www.googleapis.com/auth/drive.readonly'],
 });
 

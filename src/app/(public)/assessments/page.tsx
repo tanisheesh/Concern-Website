@@ -6,7 +6,7 @@ import { useState } from "react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Lightbulb } from "lucide-react";
+import { LightbulbIcon as Lightbulb } from "@phosphor-icons/react/ssr";
 import { motion } from 'framer-motion';
 
 
@@ -196,7 +196,7 @@ export default function AssessmentsPage() {
                     <div key={index} className="rounded-lg border bg-card text-card-foreground p-4 transition-shadow hover:shadow-md">
                         <div className="grid grid-cols-1 md:grid-cols-[auto_1fr_auto] items-center gap-4">
                             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold md:mb-0 mb-2">{index + 1}</span>
-                             <p className="font-semibold text-sm md:text-base flex-grow">{question}</p>
+                             <p className="font-semibold text-sm md:text-base grow">{question}</p>
                             <RadioGroup
                                 onValueChange={(value) => handleSaddChange(index, value)}
                                 className="grid grid-cols-2 gap-2 sm:flex sm:space-x-4 justify-start md:justify-end"

@@ -117,7 +117,7 @@ export default function TherapyPage() {
               <CardHeader>
                 <CardTitle className="text-xl md:text-2xl text-primary">{therapy.title}</CardTitle>
               </CardHeader>
-              <CardContent className="flex-grow">
+              <CardContent className="grow">
                 {therapy.description ? (
                   <p className="text-muted-foreground text-justify">{therapy.description}</p>
                 ) : (

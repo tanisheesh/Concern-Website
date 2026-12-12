@@ -23,7 +23,13 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Loader2, Send, User, Phone, Mail } from 'lucide-react';
+import {
+  CircleNotchIcon as Loader2,
+  PaperPlaneRightIcon as Send,
+  UserIcon as User,
+  PhoneIcon as Phone,
+  EnvelopeIcon as Mail,
+} from '@phosphor-icons/react/ssr';
 import { Badge } from '@/components/ui/badge';
 import { sendContactEmail } from '@/app/(public)/contact-us/actions';
 import React from 'react';

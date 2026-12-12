@@ -2,7 +2,13 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageCircle, X, Send, ChevronDown, Bot } from 'lucide-react';
+import {
+  ChatCircleIcon as MessageCircle,
+  XIcon as X,
+  PaperPlaneRightIcon as Send,
+  CaretDownIcon as ChevronDown,
+  RobotIcon as Bot,
+} from '@phosphor-icons/react/ssr';
 
 interface Message {
   id: string;
@@ -236,7 +242,7 @@ export default function ChatWidget() {
                   className="text-white/60 hover:text-white hover:bg-white/15 transition-all p-1.5 rounded-full"
                   aria-label="Close chat"
                 >
-                  <X className="h-[18px] w-[18px]" strokeWidth={2.5} />
+                  <X className="h-[18px] w-[18px]" weight="bold" />
                 </button>
               </div>
 
@@ -280,7 +286,7 @@ export default function ChatWidget() {
                                 ? 'bg-primary text-primary-foreground rounded-br-[4px]'
                                 : msg.isError
                                 ? 'bg-red-50 text-red-800 border border-red-200 rounded-bl-[4px]'
-                                : 'bg-card border border-border/50 text-foreground rounded-bl-[4px] shadow-sm'
+                                : 'bg-card border border-border/50 text-foreground rounded-bl-[4px] shadow-xs'
                             }`}
                           >
                             {msg.role === 'assistant' ? renderMarkdown(msg.content) : (
@@ -313,7 +319,7 @@ export default function ChatWidget() {
                           <div className="shrink-0 mb-0.5 h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center">
                             <Bot className="h-3.5 w-3.5 text-primary" />
                           </div>
-                          <div className="bg-card border border-border/50 rounded-2xl rounded-bl-[4px] px-4 py-3 shadow-sm">
+                          <div className="bg-card border border-border/50 rounded-2xl rounded-bl-[4px] px-4 py-3 shadow-xs">
                             <div className="flex items-center gap-[5px]">
                               {[0, 1, 2].map(j => (
                                 <motion.span
@@ -343,7 +349,7 @@ export default function ChatWidget() {
                             <button
                               key={action.label}
                               onClick={() => handleSend(action.message)}
-                              className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-primary/35 text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-all duration-150"
+                              className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-primary/35 text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-all duration-150"
                             >
                               {action.label}
                             </button>
@@ -375,7 +381,7 @@ export default function ChatWidget() {
 
                 {/* Fade at bottom when scrolled up */}
                 {showScrollDown && (
-                  <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-background to-transparent" />
+                  <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-10 bg-linear-to-t from-background to-transparent" />
                 )}
               </div>
 
@@ -392,7 +398,7 @@ export default function ChatWidget() {
                     rows={1}
                     maxLength={500}
                     aria-label="Message"
-                    className="flex-1 bg-transparent text-sm resize-none outline-none placeholder:text-muted-foreground/55 disabled:opacity-50 leading-relaxed py-0.5 min-h-[22px] max-h-[96px]"
+                    className="flex-1 bg-transparent text-sm resize-none outline-hidden placeholder:text-muted-foreground/55 disabled:opacity-50 leading-relaxed py-0.5 min-h-[22px] max-h-[96px]"
                     style={{ scrollbarWidth: 'none' }}
                   />
                   <button
@@ -401,7 +407,7 @@ export default function ChatWidget() {
                     aria-label="Send message"
                     className={`shrink-0 h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150 ${
                       canSend
-                        ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm'
+                        ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs'
                         : 'bg-transparent text-muted-foreground/40 cursor-not-allowed'
                     }`}
                   >
@@ -427,7 +433,7 @@ export default function ChatWidget() {
           aria-label={isOpen ? 'Close chat' : 'Open chat'}
           aria-expanded={isOpen}
           aria-haspopup="dialog"
-          className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-[0_4px_18px_rgba(0,0,0,0.20)] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-shadow hover:shadow-[0_4px_22px_rgba(0,0,0,0.26)]"
+          className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-[0_4px_18px_rgba(0,0,0,0.20)] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-shadow hover:shadow-[0_4px_22px_rgba(0,0,0,0.26)]"
         >
           <MessageCircle className="h-6 w-6" />
         </motion.button>
@@ -440,8 +446,8 @@ export default function ChatWidget() {
               exit={{ opacity: 0, x: -6, scale: 0.92 }}
               transition={{ type: 'spring', stiffness: 420, damping: 30 }}
               onClick={() => setIsOpen(true)}
-              aria-label="Open chat"
-              className="flex items-center gap-2 bg-background text-foreground text-sm font-medium px-4 py-2.5 rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.10)] border border-border/70 whitespace-nowrap hover:border-primary/40 hover:shadow-[0_4px_18px_rgba(0,0,0,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all duration-200"
+              aria-label="Chat with us"
+              className="flex items-center gap-2 bg-background text-foreground text-sm font-medium px-4 py-2.5 rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.10)] border border-border/70 whitespace-nowrap hover:border-primary/40 hover:shadow-[0_4px_18px_rgba(0,0,0,0.14)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all duration-200"
             >
               <motion.span
                 animate={{ scale: [1, 1.2, 1] }}

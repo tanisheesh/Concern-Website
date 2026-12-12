@@ -10,7 +10,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { ClipboardList } from 'lucide-react';
+import { ClipboardTextIcon as ClipboardList } from '@phosphor-icons/react/ssr';
 
 export function WhereDoIStandPopup() {
   const [open, setOpen] = useState(false);

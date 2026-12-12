@@ -1,6 +1,6 @@
 
 import { Button } from '@/components/ui/button';
-import { Download } from 'lucide-react';
+import { DownloadSimpleIcon as Download } from '@phosphor-icons/react/ssr';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { getAnnualReports, getIncomeTaxReturns } from '@/lib/pdf-drive';
 import { Suspense } from 'react';
@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 function TableSkeleton() {
   return (
-    <div className="rounded-lg border bg-card shadow-sm p-4">
+    <div className="rounded-lg border bg-card shadow-xs p-4">
       <div className="space-y-3">
         {[1, 2, 3, 4].map((i) => (
           <Skeleton key={i} className="h-12 w-full" />
@@ -25,14 +25,14 @@ async function AnnualReportsTable() {
 
   if (reports.length === 0) {
     return (
-      <div className="rounded-lg border bg-card shadow-sm p-8 text-center">
+      <div className="rounded-lg border bg-card shadow-xs p-8 text-center">
         <p className="text-muted-foreground">No annual reports available at the moment.</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border bg-card shadow-sm">
+    <div className="rounded-lg border bg-card shadow-xs">
       <Table>
         <TableHeader>
           <TableRow>
@@ -65,14 +65,14 @@ async function ITRTable() {
 
   if (reports.length === 0) {
     return (
-      <div className="rounded-lg border bg-card shadow-sm p-8 text-center">
+      <div className="rounded-lg border bg-card shadow-xs p-8 text-center">
         <p className="text-muted-foreground">No income tax returns available at the moment.</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border bg-card shadow-sm">
+    <div className="rounded-lg border bg-card shadow-xs">
       <Table>
         <TableHeader>
           <TableRow>

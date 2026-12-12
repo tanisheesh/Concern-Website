@@ -2,7 +2,13 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Stethoscope, Briefcase, Wrench, Handshake, Shield } from 'lucide-react';
+import {
+  StethoscopeIcon as Stethoscope,
+  BriefcaseIcon as Briefcase,
+  WrenchIcon as Wrench,
+  HandshakeIcon as Handshake,
+  ShieldIcon as Shield,
+} from '@phosphor-icons/react/ssr';
 import { motion } from 'framer-motion';
 
 const medicalTeam = [
@@ -82,7 +88,7 @@ const TeamCard = ({ title, members, icon: Icon }: { title: string; members: { na
       <Icon className="h-8 w-8 text-primary" />
       <CardTitle className="text-xl md:text-2xl text-primary mt-1">{title}</CardTitle>
     </CardHeader>
-    <CardContent className="flex-grow">
+    <CardContent className="grow">
       <ul className="space-y-4">
         {members.map((member, index) => (
           <li key={index}>

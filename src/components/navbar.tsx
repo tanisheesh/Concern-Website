@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
+import { ListIcon as Menu } from '@phosphor-icons/react/ssr';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
@@ -28,8 +28,8 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <nav className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
-      <div className="container flex h-16 max-w-screen-2xl items-center">
+    <nav className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60 shadow-xs">
+      <div className="container flex h-16 max-w-(--breakpoint-2xl) items-center">
         {/* Desktop Navigation */}
         <div className="hidden flex-1 items-center justify-center gap-x-8 lg:flex">
           <div className="flex items-center gap-x-4 text-sm font-medium">
@@ -85,7 +85,7 @@ export default function Navbar() {
                     Navigate through the website sections
                   </SheetDescription>
                 </SheetHeader>
-                <ScrollArea className="flex-grow">
+                <ScrollArea className="grow">
                   <div className="flex flex-col gap-2 pr-4">
                     {navLinks.map((link) => {
                       const className = cn(

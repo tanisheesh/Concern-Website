@@ -19,7 +19,7 @@ export default function SplashScreen({ isVisible }: SplashScreenProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: 'easeInOut' }}
           className={cn(
-            'fixed inset-0 z-[100] flex items-center justify-center bg-background'
+            'fixed inset-0 z-100 flex items-center justify-center bg-background'
           )}
         >
           <motion.div

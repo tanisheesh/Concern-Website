@@ -14,7 +14,12 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Image from 'next/image';
-import { Eye, EyeOff, Loader2, ShieldAlert } from 'lucide-react';
+import {
+  EyeIcon as Eye,
+  EyeSlashIcon as EyeOff,
+  CircleNotchIcon as Loader2,
+  ShieldWarningIcon as ShieldAlert,
+} from '@phosphor-icons/react/ssr';
 import { cn } from '@/lib/utils';
 
 const schema = z.object({
@@ -98,7 +103,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-secondary/60 via-background to-secondary/30 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-secondary/60 via-background to-secondary/30 px-4">
       <div className="w-full max-w-[380px]">
 
         {/* Logo + title */}
@@ -107,7 +112,7 @@ export default function LoginForm() {
             src="/images/concern-logo.png"
             alt="CONCERN"
             width={180} height={46}
-            className="w-44 object-contain drop-shadow-sm"
+            className="w-44 object-contain drop-shadow-xs"
             style={{ height: 'auto' }}
             priority
           />
@@ -134,7 +139,7 @@ export default function LoginForm() {
               type="button"
               onClick={onGoogle}
               disabled={pending || googleLoading}
-              className="w-full flex items-center justify-center gap-3 rounded-xl border border-border bg-background hover:bg-secondary/50 px-4 py-3 text-sm font-medium text-foreground transition-all duration-150 hover:border-primary/30 hover:shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-3 rounded-xl border border-border bg-background hover:bg-secondary/50 px-4 py-3 text-sm font-medium text-foreground transition-all duration-150 hover:border-primary/30 hover:shadow-xs disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {googleLoading ? <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" /> : <GoogleIcon />}
               <span>Continue with Google</span>
@@ -160,7 +165,7 @@ export default function LoginForm() {
                   disabled={pending}
                   {...register('email')}
                   className={cn(
-                    'w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none',
+                    'w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground outline-hidden',
                     'placeholder:text-muted-foreground/50 transition-all duration-150',
                     'focus:border-primary focus:ring-2 focus:ring-primary/20',
                     'disabled:opacity-60 disabled:cursor-not-allowed',
@@ -181,7 +186,7 @@ export default function LoginForm() {
                     disabled={pending}
                     {...register('password')}
                     className={cn(
-                      'w-full rounded-xl border bg-background px-3.5 py-2.5 pr-10 text-sm text-foreground outline-none',
+                      'w-full rounded-xl border bg-background px-3.5 py-2.5 pr-10 text-sm text-foreground outline-hidden',
                       'placeholder:text-muted-foreground/50 transition-all duration-150',
                       'focus:border-primary focus:ring-2 focus:ring-primary/20',
                       'disabled:opacity-60 disabled:cursor-not-allowed',
@@ -202,7 +207,7 @@ export default function LoginForm() {
               <button
                 type="submit"
                 disabled={pending}
-                className="w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 hover:shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 mt-1"
+                className="w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground shadow-xs transition-all duration-150 hover:bg-primary/90 hover:shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 mt-1"
               >
                 {pending ? (
                   <span className="flex items-center justify-center gap-2">

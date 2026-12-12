@@ -8,9 +8,20 @@ import { z } from 'zod';
 import { signOut as firebaseSignOut } from 'firebase/auth';
 import { clientAuth } from '@/lib/firebase';
 import {
-  Sparkles, Loader2, Instagram, Facebook, Linkedin,
-  MessageCircle, Twitter, AlertCircle, Copy, Check, LogOut, X, Lock,
-} from 'lucide-react';
+  SparkleIcon as Sparkles,
+  CircleNotchIcon as Loader2,
+  InstagramLogoIcon as Instagram,
+  FacebookLogoIcon as Facebook,
+  LinkedinLogoIcon as Linkedin,
+  ChatCircleIcon as MessageCircle,
+  TwitterLogoIcon as Twitter,
+  WarningCircleIcon as AlertCircle,
+  CopyIcon as Copy,
+  CheckIcon as Check,
+  SignOutIcon as LogOut,
+  XIcon as X,
+  LockIcon as Lock,
+} from '@phosphor-icons/react/ssr';
 import Image from 'next/image';
 import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
@@ -273,10 +284,10 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
   // ---------------------------------------------------------------------------
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-secondary/40 via-background to-background flex flex-col">
+    <div className="min-h-screen bg-linear-to-br from-secondary/40 via-background to-background flex flex-col">
 
       {/* ── Header ──────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-30 border-b border-border/60 bg-card/90 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 border-b border-border/60 bg-card/90 backdrop-blur-xs">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Image src="/images/concern-logo.png" alt="CONCERN" width={120} height={30}
@@ -308,7 +319,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
           {/* ── LEFT: Compose ────────────────────────────────────── */}
           <div className="flex flex-col gap-5">
 
-            <div className="rounded-2xl border border-border/50 bg-card shadow-sm overflow-hidden">
+            <div className="rounded-2xl border border-border/50 bg-card shadow-xs overflow-hidden">
 
               <div className="px-5 pt-5 pb-4 border-b border-border/40">
                 <h2 className="text-sm font-semibold text-foreground">Event Details</h2>
@@ -327,7 +338,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                         <label key={v} className={cn(
                           'relative flex flex-col gap-1 rounded-xl border p-3 cursor-pointer transition-all duration-150',
                           active
-                            ? 'border-primary bg-primary/5 shadow-sm'
+                            ? 'border-primary bg-primary/5 shadow-xs'
                             : 'border-border hover:border-primary/30 hover:bg-secondary/50',
                         )}>
                           <input
@@ -361,7 +372,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                     type="text"
                     {...register('title')}
                     className={cn(
-                      'w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none',
+                      'w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground outline-hidden',
                       'transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20',
                       errors.title ? 'border-destructive' : 'border-input',
                     )}
@@ -382,7 +393,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                     rows={4}
                     {...register('eventDescription')}
                     className={cn(
-                      'w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none resize-none',
+                      'w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground outline-hidden resize-none',
                       'transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20',
                       errors.eventDescription ? 'border-destructive' : 'border-input',
                     )}
@@ -403,7 +414,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                       max={contentType === 'post_event' ? todayStr() : undefined}
                       {...register('eventDate')}
                       className={cn(
-                        'w-full rounded-xl border bg-background px-3 py-2.5 text-sm text-foreground outline-none',
+                        'w-full rounded-xl border bg-background px-3 py-2.5 text-sm text-foreground outline-hidden',
                         'transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20',
                         errors.eventDate ? 'border-destructive' : 'border-input',
                       )}
@@ -415,7 +426,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                     <input
                       id="loc"
                       {...register('location')}
-                      className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm text-foreground outline-hidden transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                 </div>
@@ -433,7 +444,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                   type="button"
                   onClick={onGenerate}
                   disabled={isGenerating}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 hover:shadow-md active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-xs transition-all duration-150 hover:bg-primary/90 hover:shadow-md active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   {isGenerating ? (
                     <><Loader2 className="h-4 w-4 animate-spin" />Generating content…</>
@@ -448,7 +459,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
 
           {/* ── RIGHT: Preview ───────────────────────────────────── */}
           <div className="flex flex-col gap-5">
-            <div className="rounded-2xl border border-border/50 bg-card shadow-sm overflow-hidden flex flex-col">
+            <div className="rounded-2xl border border-border/50 bg-card shadow-xs overflow-hidden flex flex-col">
 
               <div className="px-5 pt-5 pb-4 border-b border-border/40">
                 <h2 className="text-sm font-semibold text-foreground">Generated Content</h2>
@@ -510,7 +521,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                         rows={activeTab === 'twitter' ? 4 : activeTab === 'whatsapp' ? 5 : 7}
                         value={activeText}
                         onChange={e => setContentText(activeTab, e.target.value)}
-                        className="w-full rounded-xl border border-input bg-background px-3.5 py-3 text-sm text-foreground outline-none resize-none transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20 leading-relaxed"
+                        className="w-full rounded-xl border border-input bg-background px-3.5 py-3 text-sm text-foreground outline-hidden resize-none transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20 leading-relaxed"
                       />
                       <div className="flex items-center justify-end mt-1.5">
                         <CharCount current={activeText.length} max={charLimit} />
@@ -565,7 +576,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                           disabled={hashtagsFull}
                           placeholder={hashtagsFull ? 'Max 5 hashtags reached' : ''}
                           className={cn(
-                            'w-full rounded-xl border border-input bg-background px-3.5 py-2 text-xs text-foreground outline-none transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20',
+                            'w-full rounded-xl border border-input bg-background px-3.5 py-2 text-xs text-foreground outline-hidden transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20',
                             hashtagsFull && 'opacity-50 cursor-not-allowed',
                           )}
                           onKeyDown={e => {

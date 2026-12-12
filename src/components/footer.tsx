@@ -1,5 +1,13 @@
 import Link from 'next/link';
-import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin, Youtube } from 'lucide-react';
+import {
+  FacebookLogoIcon as Facebook,
+  InstagramLogoIcon as Instagram,
+  LinkedinLogoIcon as Linkedin,
+  EnvelopeIcon as Mail,
+  PhoneIcon as Phone,
+  MapPinIcon as MapPin,
+  YoutubeLogoIcon as Youtube,
+} from '@phosphor-icons/react/ssr';
 import { ConcernLogo } from './logo';
 
 const XLogo = () => (
