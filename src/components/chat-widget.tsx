@@ -205,17 +205,16 @@ export default function ChatWidget() {
   return (
     <div className="fixed bottom-5 left-5 sm:bottom-6 sm:left-6 z-50">
 
-      {/* ── Chat panel — opens beside the launcher, anchored to its bottom edge ── */}
+      {/* ── Chat panel: grows out of the launcher's corner and takes its place ── */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             key="panel"
-            initial={{ opacity: 0, scale: 0.94, x: -10 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            exit={{ opacity: 0, scale: 0.94, x: -10 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+            initial={{ opacity: 0, scale: 0.15 }}
+            animate={{ opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 30 } }}
+            exit={{ opacity: 0, scale: 0.15, transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } }}
             style={{ transformOrigin: 'bottom left' }}
-            className="absolute left-[68px] bottom-0 w-[min(340px,calc(100vw-140px))] sm:w-[384px]"
+            className="absolute left-0 bottom-0 w-[min(384px,calc(100vw-40px))]"
           >
             <div
               className="flex flex-col rounded-2xl overflow-hidden border border-border/60 bg-background shadow-[0_8px_40px_rgba(0,0,0,0.14),0_2px_8px_rgba(0,0,0,0.06)]"
@@ -424,14 +423,23 @@ export default function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* ── Launcher row: FAB on left, pill on right ── */}
-      <div className="flex flex-row items-center gap-3">
+      {/* ── Launcher row: FAB on left, pill on right. Hidden while the chat is open; the panel has its own close button. ── */}
+      <AnimatePresence initial={false}>
+      {!isOpen && (
+      <motion.div
+        key="launcher"
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1, transition: { delay: 0.14, duration: 0.25 } }}
+        exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.14 } }}
+        style={{ transformOrigin: 'bottom left' }}
+        className="flex flex-row items-center gap-3"
+      >
         <motion.button
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.94 }}
-          onClick={() => setIsOpen(v => !v)}
-          aria-label={isOpen ? 'Close chat' : 'Open chat'}
-          aria-expanded={isOpen}
+          onClick={() => setIsOpen(true)}
+          aria-label="Open chat"
+          aria-expanded={false}
           aria-haspopup="dialog"
           className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-[0_4px_18px_rgba(0,0,0,0.20)] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-shadow hover:shadow-[0_4px_22px_rgba(0,0,0,0.26)]"
         >
@@ -458,7 +466,9 @@ export default function ChatWidget() {
             </motion.button>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
+      )}
+      </AnimatePresence>
 
     </div>
   );
