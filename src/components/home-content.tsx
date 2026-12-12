@@ -200,7 +200,7 @@ export default function HomeContent() {
               <motion.div key={index} variants={itemVariants}>
                 <Card className="flex flex-col p-6 shadow-md transition-shadow hover:shadow-lg h-full">
                   <div className="flex items-start">
-                    <CheckCircle className="mr-4 mt-1 h-6 w-6 shrink-0 text-primary" />
+                    <CheckCircle weight="duotone" className="mr-4 mt-1 h-6 w-6 shrink-0 text-primary" />
                     <p className="text-base text-card-foreground">{facility}</p>
                   </div>
                 </Card>
@@ -214,7 +214,7 @@ export default function HomeContent() {
                     className="group flex h-full w-full flex-col rounded-lg border border-dashed border-primary bg-primary/5 p-6 text-left shadow-md transition-all hover:border-solid hover:bg-primary/10 hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2"
                   >
                     <div className="flex items-start">
-                      <MousePointerClick className="mr-4 mt-1 h-6 w-6 shrink-0 text-primary transition-transform group-hover:scale-110" />
+                      <MousePointerClick weight="duotone" className="mr-4 mt-1 h-6 w-6 shrink-0 text-primary transition-transform group-hover:scale-110" />
                       <div>
                         <p className="text-base font-bold text-primary">Daily Routine for our clients</p>
                         <p className="mt-1 text-sm font-semibold text-primary underline underline-offset-4 group-hover:no-underline">

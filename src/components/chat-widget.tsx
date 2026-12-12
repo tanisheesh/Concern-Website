@@ -228,7 +228,7 @@ export default function ChatWidget() {
                 <div className="flex items-center gap-3">
                   <div className="relative shrink-0">
                     <div className="h-9 w-9 rounded-full bg-white/20 flex items-center justify-center ring-2 ring-white/30">
-                      <Bot className="h-[18px] w-[18px] text-white" />
+                      <Bot weight="duotone" className="h-[18px] w-[18px] text-white" />
                     </div>
                     <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[hsl(88_52%_38%)]" />
                   </div>
@@ -275,7 +275,7 @@ export default function ChatWidget() {
                           {/* Avatar */}
                           {msg.role === 'assistant' && (
                             <div className={`shrink-0 mb-0.5 h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center ${isGrouped ? 'invisible' : ''}`}>
-                              <Bot className="h-3.5 w-3.5 text-primary" />
+                              <Bot weight="duotone" className="h-3.5 w-3.5 text-primary" />
                             </div>
                           )}
 
@@ -317,7 +317,7 @@ export default function ChatWidget() {
                           className="flex items-end gap-2 justify-start mt-1"
                         >
                           <div className="shrink-0 mb-0.5 h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center">
-                            <Bot className="h-3.5 w-3.5 text-primary" />
+                            <Bot weight="duotone" className="h-3.5 w-3.5 text-primary" />
                           </div>
                           <div className="bg-card border border-border/50 rounded-2xl rounded-bl-[4px] px-4 py-3 shadow-xs">
                             <div className="flex items-center gap-[5px]">
@@ -411,7 +411,7 @@ export default function ChatWidget() {
                         : 'bg-transparent text-muted-foreground/40 cursor-not-allowed'
                     }`}
                   >
-                    <Send className="h-[15px] w-[15px]" />
+                    <Send weight="fill" className="h-[15px] w-[15px]" />
                   </button>
                 </div>
                 <p className="text-[10px] text-muted-foreground/45 text-center mt-1.5 select-none">
@@ -435,7 +435,7 @@ export default function ChatWidget() {
           aria-haspopup="dialog"
           className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-[0_4px_18px_rgba(0,0,0,0.20)] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-shadow hover:shadow-[0_4px_22px_rgba(0,0,0,0.26)]"
         >
-          <MessageCircle className="h-6 w-6" />
+          <MessageCircle weight="fill" className="h-6 w-6" />
         </motion.button>
 
         <AnimatePresence>

@@ -38,19 +38,19 @@ export default function Footer() {
             </p>
             <div className="mt-3 flex justify-center space-x-3 md:justify-start">
               <Link href="https://www.facebook.com/share/1CeEcv2GzZ/" target="_blank" rel="noopener noreferrer" aria-label="Facebook page for CONCERN" className="text-muted-foreground hover:text-[#1877F2] transition-colors">
-                <Facebook className="h-5 w-5" />
+                <Facebook weight="fill" className="h-5 w-5" />
               </Link>
               <Link href="https://x.com/ConcernRehab?t=ivclDgERWan4iWRvHqarwg&s=09" target="_blank" rel="noopener noreferrer" aria-label="X page for CONCERN" className="text-muted-foreground hover:text-black transition-colors">
                 <XLogo />
               </Link>
               <Link href="https://www.instagram.com/concern.rehab" target="_blank" rel="noopener noreferrer" aria-label="Instagram page for CONCERN" className="text-muted-foreground hover:text-[#E4405F] transition-colors">
-                <Instagram className="h-5 w-5" />
+                <Instagram weight="fill" className="h-5 w-5" />
               </Link>
               <Link href="https://www.linkedin.com/company/concern-rehab" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn page for CONCERN" className="text-muted-foreground hover:text-[#0A66C2] transition-colors">
-                <Linkedin className="h-5 w-5" />
+                <Linkedin weight="fill" className="h-5 w-5" />
               </Link>
               <Link href="https://www.youtube.com/@whereyoudiscoverchange" target="_blank" rel="noopener noreferrer" aria-label="Youtube channel for CONCERN" className="text-muted-foreground hover:text-[#FF0000] transition-colors">
-                <Youtube className="h-5 w-5" />
+                <Youtube weight="fill" className="h-5 w-5" />
               </Link>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function Footer() {
             <address className="space-y-1 not-italic text-xs md:text-sm">
               <p>CONCERN, Zonta Resource Centre, No.5, 3rd Street, Manikam Nagar, Noothancheri, Madambakam, Chennai - 600 126.</p>
               <a href="tel:04446865176" className="flex items-center hover:text-primary transition-colors mt-1">
-                <Phone className="mr-2 h-3 w-3 shrink-0 text-primary md:h-4 md:w-4" />
+                <Phone weight="duotone" className="mr-2 h-3 w-3 shrink-0 text-primary md:h-4 md:w-4" />
                 <span>044 46865176</span>
               </a>
             </address>
@@ -80,11 +80,11 @@ export default function Footer() {
             <h3 className="mb-2 text-xs font-semibold text-foreground uppercase tracking-wider md:text-sm">Contact</h3>
             <div className="space-y-1 text-xs md:text-sm">
               <a href="mailto:concernrehab@gmail.com" className="flex items-center hover:text-primary transition-colors">
-                <Mail className="mr-2 h-3 w-3 shrink-0 text-primary md:h-4 md:w-4" />
+                <Mail weight="duotone" className="mr-2 h-3 w-3 shrink-0 text-primary md:h-4 md:w-4" />
                 <span>concernrehab@gmail.com</span>
               </a>
               <a href="tel:+919840800816" className="flex items-center hover:text-primary transition-colors">
-                <Phone className="mr-2 h-3 w-3 shrink-0 text-primary md:h-4 md:w-4" />
+                <Phone weight="duotone" className="mr-2 h-3 w-3 shrink-0 text-primary md:h-4 md:w-4" />
                 <span>+91 9840800816</span>
               </a>
             </div>

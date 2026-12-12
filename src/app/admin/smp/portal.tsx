@@ -9,12 +9,14 @@ import { signOut as firebaseSignOut } from 'firebase/auth';
 import { clientAuth } from '@/lib/firebase';
 import {
   SparkleIcon as Sparkles,
+  ConfettiIcon,
+  MegaphoneSimpleIcon,
   CircleNotchIcon as Loader2,
   InstagramLogoIcon as Instagram,
   FacebookLogoIcon as Facebook,
   LinkedinLogoIcon as Linkedin,
   ChatCircleIcon as MessageCircle,
-  TwitterLogoIcon as Twitter,
+  XLogoIcon as Twitter,
   WarningCircleIcon as AlertCircle,
   CopyIcon as Copy,
   CheckIcon as Check,
@@ -306,7 +308,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
             >
               {isSigningOut
                 ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                : <LogOut className="h-3.5 w-3.5" />}
+                : <LogOut weight="duotone" className="h-3.5 w-3.5" />}
               Sign out
             </button>
           </div>
@@ -348,7 +350,10 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                             defaultChecked={v === 'post_event'}
                           />
                           <span className={cn('text-sm font-semibold', active ? 'text-primary' : 'text-foreground')}>
-                            {v === 'pre_event' ? '📣 Pre Event' : '🎉 Post Event'}
+                            {v === 'pre_event'
+                              ? <MegaphoneSimpleIcon weight="duotone" className="mr-1.5 inline h-4 w-4 align-text-bottom" />
+                              : <ConfettiIcon weight="duotone" className="mr-1.5 inline h-4 w-4 align-text-bottom" />}
+                            {v === 'pre_event' ? 'Pre Event' : 'Post Event'}
                           </span>
                           <span className="text-xs text-muted-foreground leading-tight">
                             {v === 'pre_event' ? 'Promote & invite' : 'Report & thank'}
@@ -435,7 +440,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                 {/* Error */}
                 {genError && (
                   <div className="flex items-start gap-2.5 rounded-xl bg-destructive/8 border border-destructive/20 px-4 py-3">
-                    <AlertCircle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
+                    <AlertCircle weight="duotone" className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
                     <p className="text-sm text-destructive">{genError}</p>
                   </div>
                 )}
@@ -450,7 +455,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                   {isGenerating ? (
                     <><Loader2 className="h-4 w-4 animate-spin" />Generating content…</>
                   ) : (
-                    <><Sparkles className="h-4 w-4" />Generate AI Content</>
+                    <><Sparkles weight="fill" className="h-4 w-4" />Generate AI Content</>
                   )}
                 </button>
 
@@ -486,7 +491,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                       )}
                       style={active ? { borderBottomColor: p.color } : {}}
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: p.color }} />
+                      <Icon weight="fill" className="h-3.5 w-3.5 shrink-0" style={{ color: p.color }} />
                       <span className="hidden sm:inline">{p.label}</span>
                       <span className="sm:hidden">{p.short}</span>
                     </button>
@@ -499,7 +504,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                 {!content ? (
                   <div className="flex flex-col items-center justify-center py-16 gap-4 text-center">
                     <div className="h-12 w-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: activePlatform.bg }}>
-                      <activePlatform.icon className="h-6 w-6" style={{ color: activePlatform.color }} />
+                      <activePlatform.icon weight="fill" className="h-6 w-6" style={{ color: activePlatform.color }} />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-foreground">No content yet</p>
@@ -549,7 +554,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                               )}>
                               #{tag}
                               {i < MANDATORY_HASHTAGS.length ? (
-                                <Lock className="h-2.5 w-2.5 ml-0.5 opacity-50" />
+                                <Lock weight="fill" className="h-2.5 w-2.5 ml-0.5 opacity-50" />
                               ) : (
                                 <button
                                   type="button"

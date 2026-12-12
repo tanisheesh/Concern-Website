@@ -85,7 +85,7 @@ const itemVariants = {
 const TeamCard = ({ title, members, icon: Icon }: { title: string; members: { name: string; role: string }[]; icon: React.ElementType }) => (
   <Card className="shadow-md transition-shadow hover:shadow-xl flex flex-col h-full">
     <CardHeader className="flex flex-row items-start gap-4">
-      <Icon className="h-8 w-8 text-primary" />
+      <Icon weight="duotone" className="h-12 w-12 shrink-0 rounded-xl bg-primary/10 p-2.5 text-primary" />
       <CardTitle className="text-xl md:text-2xl text-primary mt-1">{title}</CardTitle>
     </CardHeader>
     <CardContent className="grow">

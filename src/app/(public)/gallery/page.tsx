@@ -4,15 +4,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
-  BuildingsIcon as Building2,
-  FileTextIcon as FileText,
-  ClipboardTextIcon as ClipboardCheck,
-  UsersIcon as Users,
-  MegaphoneIcon as Megaphone,
-  MedalIcon as Award,
-  CalendarDotsIcon as CalendarDays,
-  VideoCameraIcon as Video,
-  HandshakeIcon as HeartHandshake,
+  BookOpenTextIcon,
+  CalendarDotsIcon,
+  ChalkboardTeacherIcon,
+  FilmSlateIcon,
+  HouseLineIcon,
+  MegaphoneIcon,
+  PlantIcon,
+  TrophyIcon,
+  UsersThreeIcon,
 } from '@phosphor-icons/react/ssr';
 import { motion } from 'framer-motion';
 import { PROGRAMME_ALBUMS, SPECIAL_ALBUMS, YEAR_ALBUMS, type Album } from '@/lib/albums';
@@ -29,14 +29,14 @@ const EmblemOfIndia = () => (
 
 const programmeIconMap: Record<string, React.ElementType> = {
   'ministry-of-social-justice-and-empowerment': EmblemOfIndia,
-  'synopsis': FileText,
-  'training-programmes': ClipboardCheck,
-  'video-clips': Video,
-  'concern-premises': Building2,
-  'awareness-programmes': Megaphone,
-  'award-recognitions': Award,
-  'sanctuary': HeartHandshake,
-  'staff-activities': Users,
+  'synopsis': BookOpenTextIcon,
+  'training-programmes': ChalkboardTeacherIcon,
+  'video-clips': FilmSlateIcon,
+  'concern-premises': HouseLineIcon,
+  'awareness-programmes': MegaphoneIcon,
+  'award-recognitions': TrophyIcon,
+  'sanctuary': PlantIcon,
+  'staff-activities': UsersThreeIcon,
 };
 
 
@@ -95,13 +95,13 @@ export default function GalleryPage() {
             animate="visible"
         >
           {programmeAlbums.map((album) => {
-            const IconComponent = programmeIconMap[album.slug] || Users;
+            const IconComponent = programmeIconMap[album.slug] || UsersThreeIcon;
             return (
                 <motion.div key={album.slug} variants={itemVariants}>
                     <Link href={`/gallery/${album.slug}`} className="group">
                         <Card className="flex h-full transform flex-col items-center justify-center text-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
                             <CardHeader>
-                                <IconComponent className="mx-auto h-10 w-10 text-primary transition-colors duration-300 group-hover:text-accent md:h-12 md:w-12" />
+                                <IconComponent weight="duotone" className="mx-auto h-14 w-14 rounded-2xl bg-primary/10 p-3 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground md:h-16 md:w-16 md:p-3.5" />
                             </CardHeader>
                             <CardContent>
                             <p className="font-semibold text-sm md:text-base">{album.title}</p>
@@ -134,7 +134,7 @@ export default function GalleryPage() {
                 <Link href={`/gallery/${album.slug}`} className="group">
                 <Card className="flex h-full transform flex-col items-center justify-center p-2 text-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
                     <CardHeader className="p-2">
-                        <CalendarDays className="mx-auto h-8 w-8 text-primary transition-colors duration-300 group-hover:text-accent md:h-10 md:w-10" />
+                        <CalendarDotsIcon weight="duotone" className="mx-auto h-12 w-12 rounded-xl bg-primary/10 p-2.5 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground md:h-14 md:w-14 md:p-3" />
                     </CardHeader>
                     <CardContent className="p-2">
                         <p className="font-semibold text-sm md:text-base">{album.title}</p>
