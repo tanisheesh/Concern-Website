@@ -1,3 +1,7 @@
 allowBuilds:
   '@firebase/util': true
   protobufjs: true
+overrides:
+  # jose 6 is ESM only and jwks-rsa (inside firebase-admin) loads it with require(),
+  # which fails on Vercel. Remove once jwks-rsa or firebase-admin no longer does.
+  'jwks-rsa>jose': ^5.10.0
