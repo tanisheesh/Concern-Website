@@ -27,8 +27,10 @@ export default async function AlbumPage({ params }: Props) {
   return (
     <div className="container mx-auto px-4 py-12 md:px-6 md:py-16">
       <h1 className="mb-8 text-center text-3xl font-bold text-primary md:text-4xl">{slugToTitle(album)}</h1>
-      {subAlbums && <SubAlbumGrid albumSlug={album} subAlbums={subAlbums} />}
-      <AlbumCarousel key={album} endpoint={`/api/gallery/${album}`} hideWhenEmpty={Boolean(subAlbums)} />
+      {/* An album split into sections shows only its section folders, never loose files. */}
+      {subAlbums
+        ? <SubAlbumGrid albumSlug={album} subAlbums={subAlbums} />
+        : <AlbumCarousel key={album} endpoint={`/api/gallery/${album}`} />}
       <div className="mt-8 text-center">
         <Link href="/gallery" className="underline text-primary hover:text-accent transition-colors">
           Back to Gallery

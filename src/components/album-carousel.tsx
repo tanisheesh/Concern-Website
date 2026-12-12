@@ -20,13 +20,7 @@ type State =
   | { status: 'error' }
   | { status: 'ready'; media: MediaItem[] };
 
-export default function AlbumCarousel({
-  endpoint,
-  hideWhenEmpty = false,
-}: {
-  endpoint: string;
-  hideWhenEmpty?: boolean;
-}) {
+export default function AlbumCarousel({ endpoint }: { endpoint: string }) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(1);
   const [state, setState] = useState<State>({ status: 'loading' });
@@ -64,8 +58,6 @@ export default function AlbumCarousel({
 
   const media = state.status === 'ready' ? state.media : [];
   const count = media.length;
-
-  if (hideWhenEmpty && state.status === 'ready' && count === 0) return null;
 
   // Only videos next to the visible slide fetch metadata, so that a large album
   // does not request every video at once.

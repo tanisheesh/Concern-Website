@@ -6,6 +6,8 @@ test('MoSJE album lists its nine sections and opens one', async ({ page }) => {
   await page.goto(MOSJE);
   const sections = page.locator(`main a[href^="${MOSJE}/"]`);
   await expect(sections).toHaveCount(9);
+  // Only the folders: no photo viewer for files lying outside them.
+  await expect(page.getByText(/Slide \d+ of/)).toHaveCount(0);
   await sections.filter({ hasText: 'Family Therapy' }).click();
   await expect(page).toHaveURL(`${MOSJE}/family-therapy`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Family Therapy');
