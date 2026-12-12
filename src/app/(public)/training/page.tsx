@@ -40,7 +40,8 @@ const itemVariants = {
     y: 0,
     opacity: 1,
     transition: {
-      duration: 0.5,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
@@ -75,7 +76,7 @@ export default function TrainingPage() {
         >
           {trainingSections.map((section) => (
             <motion.div key={section.title} variants={itemVariants}>
-                <Card className="shadow-md transition-shadow hover:shadow-xl h-full">
+                <Card className="shadow-md lift h-full">
                 <CardHeader>
                     <CardTitle className="text-xl md:text-2xl text-primary">{section.title}</CardTitle>
                 </CardHeader>

@@ -32,7 +32,7 @@ export default function SubAlbumGrid({ albumSlug, subAlbums }: { albumSlug: stri
         const Icon = iconMap[subAlbum.slug] ?? ConfettiIcon;
         return (
           <Link key={subAlbum.slug} href={`/gallery/${albumSlug}/${subAlbum.slug}`} className="group">
-            <Card className="flex h-full transform flex-col items-center justify-center text-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+            <Card className="flex h-full flex-col items-center justify-center text-center lift-group">
               <CardHeader>
                 <Icon weight="duotone" className="mx-auto h-14 w-14 rounded-2xl bg-primary/10 p-3 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground md:h-16 md:w-16 md:p-3.5" />
               </CardHeader>

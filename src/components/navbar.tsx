@@ -32,10 +32,10 @@ export default function Navbar() {
       <div className="container flex h-16 max-w-(--breakpoint-2xl) items-center">
         {/* Desktop Navigation */}
         <div className="hidden flex-1 items-center justify-center gap-x-8 lg:flex">
-          <div className="flex items-center gap-x-4 text-sm font-medium">
+          <div className="flex items-center gap-x-0.5 whitespace-nowrap text-[13px] font-medium xl:gap-x-3 xl:text-sm">
             {navLinks.map((link) => {
               const className = cn(
-                "px-3 py-2 rounded-md transition-colors",
+                "px-3 py-2 rounded-full transition-colors duration-200",
                 pathname === link.href
                   ? "bg-secondary text-primary font-semibold"
                   : link.green
@@ -89,7 +89,7 @@ export default function Navbar() {
                   <div className="flex flex-col gap-2 pr-4">
                     {navLinks.map((link) => {
                       const className = cn(
-                        "rounded-md px-4 py-3 text-base font-medium",
+                        "rounded-full px-4 py-3 text-base font-medium",
                         pathname === link.href
                           ? "bg-secondary text-primary"
                           : link.green

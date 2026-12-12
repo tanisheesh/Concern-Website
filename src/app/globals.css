@@ -17,10 +17,10 @@
 
 @theme {
   --font-body:
-    var(--font-pt-sans), ui-sans-serif, system-ui, sans-serif,
+    var(--font-wix-text), ui-sans-serif, system-ui, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-headline:
-    var(--font-pt-sans), ui-sans-serif, system-ui, sans-serif,
+    var(--font-wix-display), ui-sans-serif, system-ui, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   --color-background: hsl(var(--background));
@@ -200,5 +200,80 @@
     90% {
       opacity: 0.35;
     }
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-headline);
+  }
+}
+
+/* Gentle hover for cards; "lift-group" is for cards wrapped in a .group link. */
+@utility lift {
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+  &:hover {
+    translate: 0 -4px;
+    border-color: hsl(var(--primary) / 0.45);
+    box-shadow: 0 14px 30px -18px hsl(var(--primary) / 0.45);
+  }
+}
+
+@utility lift-group {
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+  &:is(.group:hover *, .group:focus-visible *) {
+    translate: 0 -4px;
+    border-color: hsl(var(--primary) / 0.45);
+    box-shadow: 0 14px 30px -18px hsl(var(--primary) / 0.45);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.scroll-progress {
+  display: none;
+}
+
+/* Scroll-linked effects. Browsers without support simply show the page as is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .card,
+    main .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 180px;
+    }
+  }
+
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: hsl(var(--primary));
+    transform-origin: left;
+    animation: scroll-progress linear;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .lift-group {
+    transition: none;
   }
 }

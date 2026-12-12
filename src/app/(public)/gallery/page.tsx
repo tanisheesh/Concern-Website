@@ -57,7 +57,8 @@ const itemVariants = {
     y: 0,
     opacity: 1,
     transition: {
-      duration: 0.5,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
@@ -99,7 +100,7 @@ export default function GalleryPage() {
             return (
                 <motion.div key={album.slug} variants={itemVariants}>
                     <Link href={`/gallery/${album.slug}`} className="group">
-                        <Card className="flex h-full transform flex-col items-center justify-center text-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+                        <Card className="flex h-full flex-col items-center justify-center text-center lift-group">
                             <CardHeader>
                                 <IconComponent weight="duotone" className="mx-auto h-14 w-14 rounded-2xl bg-primary/10 p-3 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground md:h-16 md:w-16 md:p-3.5" />
                             </CardHeader>
@@ -132,7 +133,7 @@ export default function GalleryPage() {
           {yearAlbums.map((album) => (
              <motion.div key={album.slug} variants={itemVariants}>
                 <Link href={`/gallery/${album.slug}`} className="group">
-                <Card className="flex h-full transform flex-col items-center justify-center p-2 text-center transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+                <Card className="flex h-full flex-col items-center justify-center p-2 text-center lift-group">
                     <CardHeader className="p-2">
                         <CalendarDotsIcon weight="duotone" className="mx-auto h-12 w-12 rounded-xl bg-primary/10 p-2.5 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground md:h-14 md:w-14 md:p-3" />
                     </CardHeader>

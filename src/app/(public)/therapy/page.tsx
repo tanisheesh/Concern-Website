@@ -89,7 +89,8 @@ const itemVariants = {
     y: 0,
     opacity: 1,
     transition: {
-      duration: 0.5,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
@@ -113,7 +114,7 @@ export default function TherapyPage() {
       >
         {therapies.map((therapy) => (
           <motion.div key={therapy.title} variants={itemVariants} className="flex">
-            <Card className="flex flex-col shadow-md transition-shadow hover:shadow-xl w-full">
+            <Card className="flex flex-col shadow-md lift w-full">
               <CardHeader>
                 <CardTitle className="text-xl md:text-2xl text-primary">{therapy.title}</CardTitle>
               </CardHeader>

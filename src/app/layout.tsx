@@ -4,6 +4,10 @@ import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { SITE } from '@/lib/site';
+import { Wix_Madefor_Display, Wix_Madefor_Text } from 'next/font/google';
+
+const display = Wix_Madefor_Display({ subsets: ['latin'], variable: '--font-wix-display' });
+const text = Wix_Madefor_Text({ subsets: ['latin'], variable: '--font-wix-text' });
 
 const title = `${SITE.name} | ${SITE.tagline}`;
 
@@ -47,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth!" suppressHydrationWarning>
+    <html lang="en" className={`scroll-smooth! ${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body className="font-body antialiased" suppressHydrationWarning>
         {children}
         <Analytics />

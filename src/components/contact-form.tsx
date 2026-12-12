@@ -90,7 +90,7 @@ export default function ContactForm() {
           </p>
         </div>
 
-        <Card className="shadow-lg transition-shadow hover:shadow-xl">
+        <Card className="shadow-lg lift">
             <CardHeader>
                 <CardTitle>Enquiry Form</CardTitle>
                 <CardDescription>Please fill up and submit</CardDescription>
@@ -209,7 +209,7 @@ export default function ContactForm() {
             </CardContent>
         </Card>
 
-        <Card className="shadow-lg transition-shadow hover:shadow-xl">
+        <Card className="shadow-lg lift">
           <CardHeader>
             <CardTitle>Our Location</CardTitle>
             <CardDescription>Find us on the map</CardDescription>

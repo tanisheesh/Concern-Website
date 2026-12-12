@@ -54,7 +54,8 @@ const itemVariants = {
     y: 0,
     opacity: 1,
     transition: {
-      duration: 0.5,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
@@ -90,19 +91,19 @@ export default function HomeContent() {
               initial="hidden"
               animate="visible"
             >
-              <motion.div variants={itemVariants} className="rounded-xl border bg-card p-6 shadow-md transition-shadow hover:shadow-lg">
+              <motion.div variants={itemVariants} className="lift rounded-2xl border bg-card p-6 shadow-md">
                 <h3 className="mb-2 text-2xl font-bold text-primary">VISION</h3>
                 <p className="text-muted-foreground text-justify">
                   <span className="font-semibold text-primary">CONCERN'S</span> concern is to Identify, Explore and Guide to Change.
                 </p>
               </motion.div>
-              <motion.div variants={itemVariants} className="rounded-xl border bg-card p-6 shadow-md transition-shadow hover:shadow-lg">
+              <motion.div variants={itemVariants} className="lift rounded-2xl border bg-card p-6 shadow-md">
                 <h3 className="mb-2 text-2xl font-bold text-primary">MISSION</h3>
                 <p className="text-muted-foreground text-justify">
                   To address the perils of addiction as a disease and not condemn. Suggest studied CHANGE Plan for sustained recovery. Growing and expanding for wider reach of <span className="font-semibold text-primary">CONCERN'S</span> concern in terms of Quality and Quantity.
                 </p>
               </motion.div>
-              <motion.div variants={itemVariants} className="rounded-xl border bg-card p-6 shadow-md transition-shadow hover:shadow-lg">
+              <motion.div variants={itemVariants} className="lift rounded-2xl border bg-card p-6 shadow-md">
                 <h3 className="mb-2 text-2xl font-bold text-primary">VALUES</h3>
                 <p className="text-muted-foreground text-justify">
                   Transparency, Empathy, Learning and Listening, Parting knowledge and experience Belongingness, Eventual CHANGE
@@ -155,7 +156,7 @@ export default function HomeContent() {
             >
             {managementCommittee.map((member, index) => (
                 <motion.div key={index} variants={itemVariants}>
-                  <Card className="text-center transition-shadow hover:shadow-xl h-full">
+                  <Card className="text-center lift h-full">
                     <CardContent className="flex flex-col items-center pt-6">
                         <Avatar className="h-24 w-24 mb-4">
                         <AvatarImage src={member.imgSrc} alt={`${member.name}, ${member.role}`} />
@@ -198,7 +199,7 @@ export default function HomeContent() {
           >
             {facilities.map((facility, index) => (
               <motion.div key={index} variants={itemVariants}>
-                <Card className="flex flex-col p-6 shadow-md transition-shadow hover:shadow-lg h-full">
+                <Card className="flex flex-col p-6 shadow-md lift h-full">
                   <div className="flex items-start">
                     <CheckCircle weight="duotone" className="mr-4 mt-1 h-6 w-6 shrink-0 text-primary" />
                     <p className="text-base text-card-foreground">{facility}</p>
@@ -211,7 +212,7 @@ export default function HomeContent() {
                 <DialogTrigger asChild>
                   <button
                     type="button"
-                    className="group flex h-full w-full flex-col rounded-lg border border-dashed border-primary bg-primary/5 p-6 text-left shadow-md transition-all hover:border-solid hover:bg-primary/10 hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                    className="reveal lift group flex h-full w-full flex-col rounded-2xl border border-dashed border-primary bg-primary/5 p-6 text-left shadow-md transition-all hover:border-solid hover:bg-primary/10 hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2"
                   >
                     <div className="flex items-start">
                       <MousePointerClick weight="duotone" className="mr-4 mt-1 h-6 w-6 shrink-0 text-primary transition-transform group-hover:scale-110" />

@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import SplashScreen from '@/components/splash-screen';
 import PageTransition from '@/components/page-transition';
 import Header from '@/components/header';
@@ -32,7 +33,8 @@ export default function AppClientShell({
     }, []);
 
     return (
-        <>
+        <MotionConfig reducedMotion="user">
+            <div className="scroll-progress" aria-hidden />
             <SplashScreen isVisible={isLoading} />
             <Header />
             <ClientNavbar />
@@ -45,6 +47,6 @@ export default function AppClientShell({
             <Toaster />
             <AssessmentButton />
             <ChatWidget />
-        </>
+        </MotionConfig>
     );
 }
