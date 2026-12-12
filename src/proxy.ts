@@ -14,9 +14,8 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  if (pathname === '/admin/login' && session) {
-    return NextResponse.redirect(new URL('/admin/smp', request.url));
-  }
+  // Do not redirect /admin/login on the cookie alone: an expired or foreign cookie
+  // would bounce between here and /admin/smp. The login page verifies the session.
 
   return NextResponse.next();
 }
