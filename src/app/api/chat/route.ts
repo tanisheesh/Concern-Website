@@ -4,8 +4,6 @@ import { rateLimit } from '@/lib/rate-limit';
 import { WEBSITE_KNOWLEDGE_BASE } from '@/lib/knowledge-base';
 import { getPDFContext, isCacheLoaded } from '@/lib/drive-pdf-cache';
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-
 export async function POST(req: NextRequest) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown';
   if (!rateLimit(`chat:${ip}`, 20, 60_000)) {
@@ -63,6 +61,8 @@ ${WEBSITE_KNOWLEDGE_BASE}
 ${pdfSection}`;
 
   try {
+    // Created here, not at module level: the client throws without a key, which breaks builds.
+    const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
     const stream = await groq.chat.completions.create({
       // llama-3.3-70b-versatile was retired from Groq's catalog.
       model: 'openai/gpt-oss-120b',
