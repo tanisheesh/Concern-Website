@@ -215,18 +215,18 @@
 @utility lift {
   transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
   &:hover {
-    translate: 0 -4px;
-    border-color: hsl(var(--primary) / 0.45);
-    box-shadow: 0 14px 30px -18px hsl(var(--primary) / 0.45);
+    translate: 0 -1px;
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: 0 6px 18px -14px hsl(var(--primary) / 0.35);
   }
 }
 
 @utility lift-group {
   transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
   &:is(.group:hover *, .group:focus-visible *) {
-    translate: 0 -4px;
-    border-color: hsl(var(--primary) / 0.45);
-    box-shadow: 0 14px 30px -18px hsl(var(--primary) / 0.45);
+    translate: 0 -1px;
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: 0 6px 18px -14px hsl(var(--primary) / 0.35);
   }
 }
 
