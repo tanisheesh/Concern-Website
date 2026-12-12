@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
   BookOpenTextIcon,
-  CalendarDotsIcon,
   ChalkboardTeacherIcon,
   FilmSlateIcon,
   HouseLineIcon,
@@ -125,7 +124,7 @@ export default function GalleryPage() {
             By Year
         </motion.h2>
         <motion.div
-            className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 md:gap-4"
+            className="grid grid-cols-4 gap-2 md:grid-cols-8 md:gap-3"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
@@ -133,13 +132,9 @@ export default function GalleryPage() {
           {yearAlbums.map((album) => (
              <motion.div key={album.slug} variants={itemVariants}>
                 <Link href={`/gallery/${album.slug}`} className="group">
-                <Card className="flex h-full flex-col items-center justify-center p-2 text-center lift-group">
-                    <CardHeader className="p-2">
-                        <CalendarDotsIcon weight="duotone" className="mx-auto h-12 w-12 rounded-xl bg-primary/10 p-2.5 text-primary transition-colors duration-300 group-hover:bg-primary/15 md:h-14 md:w-14 md:p-3" />
-                    </CardHeader>
-                    <CardContent className="p-2">
-                        <p className="font-semibold text-sm md:text-base">{album.title}</p>
-                    </CardContent>
+                <Card className="lift-group flex flex-col items-center justify-center gap-2 py-5 md:py-6">
+                    <p className="font-headline text-xl font-bold tabular-nums text-primary md:text-2xl">{album.title}</p>
+                    <span aria-hidden className="h-0.5 w-5 rounded-full bg-primary/30 transition-all duration-300 group-hover:w-9 group-hover:bg-primary" />
                 </Card>
                 </Link>
             </motion.div>
