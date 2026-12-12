@@ -115,7 +115,7 @@ function CopyBtn({ text, disabled }: { text: string; disabled?: boolean }) {
       type="button"
       onClick={copy}
       className={cn(
-        'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-150',
+        'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-150',
         copied
           ? 'bg-green-50 text-green-600 border border-green-200'
           : 'bg-secondary text-muted-foreground hover:bg-primary/10 hover:text-primary border border-transparent',
@@ -206,7 +206,8 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
           ...MANDATORY_HASHTAGS,
           ...aiTags.filter(t => !MANDATORY_HASHTAGS.includes(t)),
         ].slice(0, MAX_HASHTAGS);
-        const caption = data.instagram.caption.replace(/\n\n#[\s\S]*$/, '').trimEnd();
+        // The model often ends the caption with its own hashtags; drop them so they are not listed twice.
+        const caption = data.instagram.caption.replace(/(?:\s*#[\p{L}\p{M}\p{N}_]+)+\s*$/u, '').trimEnd();
         setContent({
           instagram: { caption: syncHashtags(caption, tags), hashtags: tags },
           facebook:  { content: data.facebook.content },
@@ -304,7 +305,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
             <button
               onClick={handleSignOut}
               disabled={isSigningOut}
-              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-destructive hover:bg-destructive/8 transition-all duration-150 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-destructive hover:bg-destructive/8 transition-all duration-150 disabled:opacity-50"
             >
               {isSigningOut
                 ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -317,12 +318,12 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
 
       {/* ── Main ────────────────────────────────────────────────── */}
       <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-6">
-        <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
+        <div className="grid gap-5 lg:grid-cols-[1fr_1fr] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
 
           {/* ── LEFT: Compose ────────────────────────────────────── */}
-          <div className="flex flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-5">
 
-            <div className="rounded-2xl border border-border/50 bg-card shadow-xs overflow-hidden">
+            <div className="rounded-3xl border border-border/50 bg-card shadow-xs overflow-hidden">
 
               <div className="px-5 pt-5 pb-4 border-b border-border/40">
                 <h2 className="text-sm font-semibold text-foreground">Event Details</h2>
@@ -450,7 +451,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                   type="button"
                   onClick={onGenerate}
                   disabled={isGenerating}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-xs transition-all duration-150 hover:bg-primary/90 hover:shadow-md active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="w-full flex items-center justify-center gap-2 rounded-full bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-xs transition-all duration-150 hover:bg-primary/90 hover:shadow-md active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   {isGenerating ? (
                     <><Loader2 className="h-4 w-4 animate-spin" />Generating content…</>
@@ -464,8 +465,8 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
           </div>
 
           {/* ── RIGHT: Preview ───────────────────────────────────── */}
-          <div className="flex flex-col gap-5">
-            <div className="rounded-2xl border border-border/50 bg-card shadow-xs overflow-hidden flex flex-col">
+          <div className="flex min-w-0 flex-col gap-5">
+            <div className="rounded-3xl border border-border/50 bg-card shadow-xs overflow-hidden flex flex-col">
 
               <div className="px-5 pt-5 pb-4 border-b border-border/40">
                 <h2 className="text-sm font-semibold text-foreground">Generated Content</h2>
@@ -484,7 +485,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                       key={p.key}
                       onClick={() => setActiveTab(p.key)}
                       className={cn(
-                        'flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-t-lg border-b-2 transition-all duration-150 whitespace-nowrap',
+                        'flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium rounded-t-lg border-b-2 transition-all duration-150 whitespace-nowrap',
                         active
                           ? 'border-b-2 text-foreground bg-background/60'
                           : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/40',
@@ -547,7 +548,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                           {content.instagram.hashtags.map((tag, i) => (
                             <span key={tag}
                               className={cn(
-                                'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium',
+                                'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium',
                                 i < MANDATORY_HASHTAGS.length
                                   ? 'bg-primary/10 text-primary border border-primary/20'
                                   : 'bg-secondary text-foreground',

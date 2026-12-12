@@ -72,7 +72,7 @@ export default function LoginForm() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-secondary/60 via-background to-secondary/30 px-4">
-      <div className="w-full max-w-[380px]">
+      <div className="w-full max-w-[380px] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
 
         {/* Logo + title */}
         <div className="mb-8 flex flex-col items-center gap-3">
@@ -91,7 +91,7 @@ export default function LoginForm() {
         </div>
 
         {/* Card */}
-        <div className="rounded-2xl border border-border/50 bg-card shadow-lg shadow-black/5 overflow-hidden">
+        <div className="rounded-3xl border border-border/50 bg-card shadow-lg shadow-black/5 overflow-hidden">
 
           {/* Error banner */}
           {error && (
@@ -157,7 +157,7 @@ export default function LoginForm() {
               <button
                 type="submit"
                 disabled={pending}
-                className="w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground shadow-xs transition-all duration-150 hover:bg-primary/90 hover:shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 mt-1"
+                className="w-full rounded-full bg-primary py-2.5 text-sm font-semibold text-primary-foreground shadow-xs transition-all duration-150 hover:bg-primary/90 hover:shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 mt-1"
               >
                 {pending ? (
                   <span className="flex items-center justify-center gap-2">
