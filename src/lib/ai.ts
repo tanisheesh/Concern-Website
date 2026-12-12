@@ -123,6 +123,20 @@ Rules:
 export async function generateContent(
   input: GenerateContentInput,
 ): Promise<GeneratedPlatformContent> {
+  try {
+    return await requestContent(input);
+  } catch (err) {
+    // The model now and then emits malformed JSON; a second attempt usually succeeds.
+    if (err instanceof Error && /json_validate_failed|Failed to parse AI response/.test(err.message)) {
+      return requestContent(input);
+    }
+    throw err;
+  }
+}
+
+async function requestContent(
+  input: GenerateContentInput,
+): Promise<GeneratedPlatformContent> {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error('GROQ_API_KEY is not configured.');
 
