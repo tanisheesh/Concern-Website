@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function MosjePage() {
   return (
-    <div className="bg-white py-12">
+    <div className="official-doc bg-white py-12">
       <div className="container mx-auto max-w-4xl">
         <div className="rounded-lg border border-gray-300 bg-white py-8 px-4 text-gray-800 shadow-lg md:py-12 md:px-10">
           <div className="flex flex-col items-center text-center">

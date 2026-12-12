@@ -24,16 +24,28 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
+  CertificateIcon,
+  GlobeIcon,
+  HandCoinsIcon,
+  IdentificationCardIcon,
+  SealCheckIcon,
   CircleNotchIcon as Loader2,
   PaperPlaneRightIcon as Send,
   UserIcon as User,
   PhoneIcon as Phone,
   EnvelopeIcon as Mail,
 } from '@phosphor-icons/react/ssr';
-import { Badge } from '@/components/ui/badge';
 import { sendContactEmail } from '@/app/(public)/contact-us/actions';
 import React from 'react';
 import { cn } from '@/lib/utils';
+
+const CREDENTIALS = [
+  { icon: IdentificationCardIcon, text: 'Registered Trust No. 628 / 08' },
+  { icon: CertificateIcon, text: 'License No. RV-082 dated 02.05.2026' },
+  { icon: SealCheckIcon, text: 'ISO 9001 : 2008 Certified' },
+  { icon: GlobeIcon, text: 'Social Audit Network - United Kingdom' },
+  { icon: HandCoinsIcon, text: 'Donations IT Exempted U/S 80G — Approval No. AAATC9995Q25CH01/02 dated 10.03.2026', wide: true },
+];
 
 const formSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -231,15 +243,17 @@ export default function ContactForm() {
           </CardContent>
         </Card>
 
-        <div className="flex flex-wrap gap-2">
-          <Badge variant="default">Registered Trust No. 628 / 08</Badge>
-          <Badge variant="default">License No. RV-082 dated 02.05.2026</Badge>
-          <Badge variant="default">ISO 9001 : 2008 Certified</Badge>
-          <Badge variant="default">Social Audit Network - United Kingdom</Badge>
-          <Badge variant="default">
-            Donations IT Exempted U/S 80G — Approval No. AAATC9995Q25CH01/02 dated 10.03.2026
-          </Badge>
-        </div>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {CREDENTIALS.map(({ icon: Icon, text, wide }) => (
+            <li
+              key={text}
+              className={`reveal flex items-center gap-3 rounded-2xl border bg-card p-4 ${wide ? 'sm:col-span-2' : ''}`}
+            >
+              <Icon weight="duotone" className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
+              <span className="text-sm font-medium">{text}</span>
+            </li>
+          ))}
+        </ul>
 
       </div>
     </div>

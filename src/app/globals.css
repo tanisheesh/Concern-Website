@@ -277,3 +277,13 @@
     transition: none;
   }
 }
+
+/* The MoSJE page is an official document and keeps the original system font. */
+@layer base {
+  .official-doc,
+  .official-doc :is(h1, h2, h3) {
+    font-family:
+      ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+      'Noto Color Emoji';
+  }
+}
