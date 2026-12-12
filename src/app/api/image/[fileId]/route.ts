@@ -1,17 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import type { Readable } from 'stream';
+import { driveErrorStatus, toWebStream } from '@/lib/drive-stream';
 import { drive, withTimeout } from '@/lib/google-auth';
-import { rateLimit } from '@/lib/rate-limit';
-
-function nodeToWebStream(readable: Readable): ReadableStream {
-  return new ReadableStream({
-    start(controller) {
-      readable.on('data', (chunk: Buffer) => controller.enqueue(new Uint8Array(chunk)));
-      readable.on('end', () => controller.close());
-      readable.on('error', (err: Error) => controller.error(err));
-    },
-  });
-}
+import { clientIp, rateLimit } from '@/lib/rate-limit';
 
 export async function GET(
   request: NextRequest,
@@ -23,25 +13,30 @@ export async function GET(
     return NextResponse.json({ error: 'Invalid file ID' }, { status: 400 });
   }
 
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
-  if (!rateLimit(ip, 200, 60_000)) {
+  // The Next.js image optimizer calls this route on behalf of many visitors.
+  if (!rateLimit(`image:${clientIp(request)}`, 600, 60_000)) {
     return new NextResponse('Too many requests', { status: 429 });
   }
 
   try {
-    const [file, response] = await Promise.all([
-      withTimeout(drive.files.get({ fileId, fields: 'mimeType' })),
-      withTimeout(drive.files.get({ fileId, alt: 'media' }, { responseType: 'stream' })),
-    ]);
+    const file = await withTimeout(drive.files.get({ fileId, fields: 'mimeType' }));
+    const mimeType = file.data.mimeType;
+    if (!mimeType?.startsWith('image/')) {
+      return new NextResponse('File is not an image', { status: 404 });
+    }
 
-    return new NextResponse(nodeToWebStream(response.data as Readable), {
+    const response = await withTimeout(
+      drive.files.get({ fileId, alt: 'media' }, { responseType: 'stream' })
+    );
+
+    return new NextResponse(toWebStream(response.data), {
       headers: {
-        'Content-Type': file.data.mimeType ?? 'image/jpeg',
+        'Content-Type': mimeType,
         'Cache-Control': 'public, max-age=31536000, immutable',
       },
     });
   } catch (error) {
     console.error('Error fetching image:', error);
-    return NextResponse.json({ error: 'Failed to fetch image' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to fetch image' }, { status: driveErrorStatus(error) });
   }
 }

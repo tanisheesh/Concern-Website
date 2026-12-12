@@ -1,27 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
-import type { Readable } from 'stream';
+import { driveErrorStatus, toWebStream } from '@/lib/drive-stream';
 import { drive, withTimeout } from '@/lib/google-auth';
-import { rateLimit } from '@/lib/rate-limit';
-
-function nodeToWebStream(readable: Readable): ReadableStream {
-  return new ReadableStream({
-    start(controller) {
-      readable.on('data', (chunk: Buffer) => controller.enqueue(new Uint8Array(chunk)));
-      readable.on('end', () => controller.close());
-      readable.on('error', (err: Error) => controller.error(err));
-    },
-  });
-}
+import { clientIp, rateLimit } from '@/lib/rate-limit';
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  if (!id) return new NextResponse('Video ID is required', { status: 400 });
+  if (!/^[a-zA-Z0-9_-]+$/.test(id)) {
+    return new NextResponse('Invalid video ID', { status: 400 });
+  }
 
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
-  if (!rateLimit(ip, 20, 60_000)) {
+  // A player sends several range requests while buffering and seeking.
+  if (!rateLimit(`video:${clientIp(request)}`, 120, 60_000)) {
     return new NextResponse('Too many requests', { status: 429 });
   }
 
@@ -37,10 +29,12 @@ export async function GET(
 
     if (range && fileSize) {
       const parts = range.replace(/bytes=/, '').split('-');
-      const start = parseInt(parts[0], 10);
-      const end = parts[1] ? parseInt(parts[1], 10) : parseInt(fileSize) - 1;
+      const size = parseInt(fileSize, 10);
+      // "bytes=-500" asks for the last 500 bytes.
+      const start = parts[0] ? parseInt(parts[0], 10) : Math.max(size - parseInt(parts[1], 10), 0);
+      const end = parts[0] && parts[1] ? Math.min(parseInt(parts[1], 10), size - 1) : size - 1;
 
-      if (isNaN(start) || isNaN(end) || start < 0 || start > end || end >= parseInt(fileSize)) {
+      if (isNaN(start) || isNaN(end) || start < 0 || start > end) {
         return new NextResponse('Invalid range', { status: 416 });
       }
 
@@ -51,7 +45,7 @@ export async function GET(
         )
       );
 
-      return new NextResponse(nodeToWebStream(stream.data as Readable), {
+      return new NextResponse(toWebStream(stream.data), {
         status: 206,
         headers: {
           'Content-Range': `bytes ${start}-${end}/${fileSize}`,
@@ -69,15 +63,15 @@ export async function GET(
 
     const headers = new Headers({
       'Content-Type': mimeType,
-      'Content-Disposition': `inline; filename="${fileName}"`,
+      'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(fileName ?? 'video')}`,
       'Cache-Control': 'public, max-age=3600',
       'Accept-Ranges': 'bytes',
     });
     if (fileSize) headers.set('Content-Length', fileSize);
 
-    return new NextResponse(nodeToWebStream(stream.data as Readable), { headers });
+    return new NextResponse(toWebStream(stream.data), { headers });
   } catch (error) {
     console.error('Error serving video:', error);
-    return new NextResponse('Failed to load video', { status: 500 });
+    return new NextResponse('Failed to load video', { status: driveErrorStatus(error) });
   }
 }

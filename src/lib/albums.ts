@@ -1,5 +1,29 @@
 export type Album = { slug: string; title: string };
 
+// Sections shown inside an album. Each one maps to a Drive folder with the same
+// name as its title, inside the parent album's folder.
+export const SUB_ALBUMS: Record<string, Album[]> = {
+  'ministry-of-social-justice-and-empowerment': [
+    { slug: 'international-day-against-drug-abuse', title: 'International Day Against Drug Abuse' },
+    { slug: 'swachh-bharat-and-viksit-bharat', title: 'Swachh Bharat and Viksit Bharat' },
+    { slug: 'nasha-mukt-bharat-abhiyaan', title: 'Nasha Mukt Bharat Abhiyaan' },
+    { slug: 'nasha-mukti-sankalp-diwas', title: 'Nasha Mukti Sankalp Diwas' },
+    { slug: 'integrated-rehabilitation-centre-for-addicts', title: 'Integrated Rehabilitation Centre for Addicts' },
+    { slug: 'outreach-drop-in-centre', title: 'Outreach Drop-In Centre' },
+    { slug: 'community-peer-led-intervention', title: 'Community Peer Led Intervention' },
+    { slug: 'family-therapy', title: 'Family Therapy' },
+    { slug: 'activities', title: 'Activities' },
+  ],
+};
+
+export function findSubAlbum(albumSlug: string, subSlug: string): Album | undefined {
+  return SUB_ALBUMS[albumSlug]?.find(a => a.slug === subSlug);
+}
+
+export function isKnownAlbum(slug: string): boolean {
+  return Object.hasOwn(ALBUM_TITLES, slug) || /^\d{4}$/.test(slug);
+}
+
 export const ALBUM_TITLES: Record<string, string> = {
   'ministry-of-social-justice-and-empowerment': 'Ministry of Social Justice and Empowerment',
   'synopsis': 'Synopsis',
