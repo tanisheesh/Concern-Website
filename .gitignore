@@ -52,3 +52,7 @@ serviceAccountKey.json
 social-portal.db
 social-portal.db-shm
 social-portal.db-wal
+
+# playwright
+/test-results
+/playwright-report
