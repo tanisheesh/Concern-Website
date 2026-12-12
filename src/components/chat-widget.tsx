@@ -214,11 +214,11 @@ export default function ChatWidget() {
             animate={{ opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 30 } }}
             exit={{ opacity: 0, scale: 0.15, transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } }}
             style={{ transformOrigin: 'bottom left' }}
-            className="absolute left-0 bottom-0 w-[min(384px,calc(100vw-40px))]"
+            className="chat-panel absolute left-0 bottom-0 w-[min(400px,calc(100vw-40px))]"
           >
             <div
-              className="flex flex-col rounded-2xl overflow-hidden border border-border/60 bg-background shadow-[0_8px_40px_rgba(0,0,0,0.14),0_2px_8px_rgba(0,0,0,0.06)]"
-              style={{ height: 'min(560px, calc(100dvh - 96px))' }}
+              className="flex flex-col rounded-3xl overflow-hidden border border-border/60 bg-background shadow-[0_8px_40px_rgba(0,0,0,0.14),0_2px_8px_rgba(0,0,0,0.06)]"
+              style={{ height: 'min(620px, calc(100dvh - 56px))' }}
             >
 
               {/* Header */}
@@ -232,7 +232,7 @@ export default function ChatWidget() {
                     <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[hsl(88_52%_38%)]" />
                   </div>
                   <div>
-                    <p className="text-white font-semibold text-sm leading-snug">Ready Reckoner</p>
+                    <p className="font-headline text-white font-bold text-base leading-snug">Ready Reckoner</p>
                     <p className="text-white/65 text-[11px] leading-snug mt-0.5">Online · Usually replies instantly</p>
                   </div>
                 </div>
@@ -348,7 +348,7 @@ export default function ChatWidget() {
                             <button
                               key={action.label}
                               onClick={() => handleSend(action.message)}
-                              className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-primary/35 text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-all duration-150"
+                              className="text-xs font-medium px-3.5 py-1.5 rounded-full border border-primary/35 text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-all duration-150"
                             >
                               {action.label}
                             </button>
@@ -386,7 +386,7 @@ export default function ChatWidget() {
 
               {/* Input area */}
               <div className="shrink-0 border-t border-border/60 px-3 pt-2.5 pb-3">
-                <div className="flex items-end gap-2 rounded-xl border border-border/60 bg-muted/40 px-3 py-2 transition-all focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/15">
+                <div className="flex items-end gap-2 rounded-3xl border border-border/60 bg-muted/40 py-1.5 pl-4 pr-1.5 transition-all focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/15">
                   <textarea
                     ref={textareaRef}
                     value={input}
@@ -397,14 +397,14 @@ export default function ChatWidget() {
                     rows={1}
                     maxLength={500}
                     aria-label="Message"
-                    className="flex-1 bg-transparent text-sm resize-none outline-hidden placeholder:text-muted-foreground/55 disabled:opacity-50 leading-relaxed py-0.5 min-h-[22px] max-h-[96px]"
+                    className="flex-1 bg-transparent text-sm resize-none outline-hidden placeholder:text-muted-foreground/55 disabled:opacity-50 leading-relaxed py-1 min-h-[30px] max-h-[96px]"
                     style={{ scrollbarWidth: 'none' }}
                   />
                   <button
                     onClick={() => handleSend()}
                     disabled={!canSend}
                     aria-label="Send message"
-                    className={`shrink-0 h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150 ${
+                    className={`shrink-0 h-8 w-8 rounded-full flex items-center justify-center transition-all duration-150 ${
                       canSend
                         ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs'
                         : 'bg-transparent text-muted-foreground/40 cursor-not-allowed'
@@ -413,7 +413,7 @@ export default function ChatWidget() {
                     <Send weight="fill" className="h-[15px] w-[15px]" />
                   </button>
                 </div>
-                <p className="text-[10px] text-muted-foreground/45 text-center mt-1.5 select-none">
+                <p className="text-[10px] text-muted-foreground/45 text-center mt-1.5 select-none hidden sm:block">
                   Enter to send · Shift+Enter for new line
                 </p>
               </div>

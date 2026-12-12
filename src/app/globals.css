@@ -287,3 +287,10 @@
       'Noto Color Emoji';
   }
 }
+
+/* On phones the open chat covers the screen, so the other floating button steps aside. */
+@media (width < 640px) {
+  body:has(.chat-panel) .assessment-fab {
+    visibility: hidden;
+  }
+}
