@@ -15,7 +15,7 @@ const CODE_PATTERNS = [
   /path\/to\//i,
   /BEGIN PRIVATE KEY/i,
   /BEGIN RSA/i,
-  /function\s*\w*\s*\(/,
+  /function\s*\w*\s*\([^)]*\)\s*\{/,
   /(var|const|let)\s+\w+\s*=/,
   /<\?php/i,
   /SELECT\s+\*\s+FROM/i,
@@ -39,7 +39,7 @@ function sanitiseText(raw: string): string {
 
 const inputSchema = z.object({
   title:       z.string().max(200),
-  description: z.string().max(4000),
+  description: z.string().max(5000),
   eventDate:   z.string().max(100).optional(),
   location:    z.string().max(200).optional(),
   contentType: z.enum(['pre_event', 'post_event']),

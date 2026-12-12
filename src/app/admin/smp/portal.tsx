@@ -47,7 +47,8 @@ type PlatformKey = typeof PLATFORMS[number]['key'];
 // Form schema
 // ---------------------------------------------------------------------------
 
-const todayStr = () => new Date().toISOString().split('T')[0];
+// The NGO's calendar day. A fixed zone also keeps server and browser rendering identical.
+const todayStr = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 
 const formSchema = z.object({
   title:            z.string().min(1, 'Required').max(200),
@@ -574,7 +575,7 @@ export default function Portal({ user }: { user: AdminSessionUser }) {
                           value={hashtagInput}
                           onChange={e => setHashtagInput(e.target.value)}
                           disabled={hashtagsFull}
-                          placeholder={hashtagsFull ? 'Max 5 hashtags reached' : ''}
+                          placeholder={hashtagsFull ? `Max ${MAX_HASHTAGS} hashtags reached` : ''}
                           className={cn(
                             'w-full rounded-xl border border-input bg-background px-3.5 py-2 text-xs text-foreground outline-hidden transition-all duration-150 focus:border-primary focus:ring-2 focus:ring-primary/20',
                             hashtagsFull && 'opacity-50 cursor-not-allowed',
