@@ -1,0 +1,2 @@
+# False positive: the "LinkedinLogoIcon as Linkedin" import, not a LinkedIn client id.
+317b2e4d2edc9b3ce392848aeaa66af0cfd5c3e6:src/app/admin/smp/portal.tsx:linkedin-client-id:15
