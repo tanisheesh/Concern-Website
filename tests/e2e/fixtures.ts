@@ -19,6 +19,7 @@ export const test = base.extend({
     await page.addInitScript(() => sessionStorage.setItem('splashShown', '1'));
     await page.route('**/_vercel/**', (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
     await page.route('**/_next/image**', (route) => route.fulfill({ contentType: 'image/png', body: PIXEL }));
+    await page.route('**/api/image/**', (route) => route.fulfill({ contentType: 'image/png', body: PIXEL }));
     await page.route('**/api/gallery/**', (route) => route.fulfill({ json: MEDIA }));
     await page.route(/google\.com\/maps/, (route) =>
       route.fulfill({ contentType: 'text/html', body: '<html lang="en"><title>Map</title></html>' }),

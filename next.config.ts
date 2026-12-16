@@ -63,6 +63,9 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    // Vercel's image optimizer has a monthly free quota; once it runs out every photo
+    // returns 402 and disappears. Serve the originals directly instead.
+    unoptimized: true,
     dangerouslyAllowSVG: true,
     contentDispositionType: 'inline',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
