@@ -16,7 +16,7 @@ const medicalTeam = [
   { name: 'Dr. Sathish Kumar, M.B.B.S., D.P.M., D.N.B.', role: 'Consultant Psychiatrist' },
   { name: 'Dr. Thiruvikraman, M.B.B.S., D.P.M.', role: 'Visiting Consultant Neuro Psychiatrist' },
   { name: 'Dr. G. Manjari, B.D.S., M.P.H.', role: 'Psychologist and Counsellor' },
-  { name: 'Mr. M. Kabilan, M.Sc. (Applied Psychology)', role: 'Psychologist and Counsellor' },
+  { name: 'Ms. Sandhya Josephine Miranda, M.S.W.', role: 'Psychologist and Counsellor' },
   { name: 'Nurses and Ward boys', role: '' },
 ];
 

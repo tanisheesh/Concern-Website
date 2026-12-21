@@ -203,7 +203,7 @@ CONCERN Sanctuary was formally opened on 22nd of March 2026 with the help of gra
 2. Dr. Sathish Kumar, M.B.B.S., D.P.M., D.N.B. — Consultant Psychiatrist
 3. Dr. Thiruvikraman, M.B.B.S., D.P.M. — Visiting Consultant Neuro Psychiatrist
 4. Dr. G. Manjari, B.D.S., M.P.H. — Psychologist and Counsellor
-5. Mr. M. Kabilan, M.Sc. (Applied Psychology) — Psychologist and Counsellor
+5. Ms. Sandhya Josephine Miranda, M.S.W. — Psychologist and Counsellor
 6. Nurses and Ward boys
 
 ### Management Staff
